@@ -1,4 +1,4 @@
-CropPulse is an irrigation workbench that compares a fixed watering calendar with an optimized pump schedule on three synthetic smallholder farms. It tracks each root zone daily while an exact search maximizes modeled calories inside the weekly quota and pump limits. The data is synthetic, the page runs in English and Spanish and works offline once loaded. All 480 tests pass.
+CropPulse is an irrigation workbench that compares a fixed watering calendar with an optimized pump schedule on three synthetic smallholder farms. It tracks each root zone daily while an exact search maximizes modeled calories inside the weekly quota and pump limits. The data is synthetic, the page runs in English and Spanish and works offline once loaded. The full regression suite passes.
 
 The default scenario is a synthetic drought week on the Texas High Plains. The settings set the weekly quota, a heat spell shock and each plot's growth stage. On the default 126 cubic meter quota, the optimized plan pumps the same 126 cubic meters while the modeled calorie index climbs 18.0 points.
 
