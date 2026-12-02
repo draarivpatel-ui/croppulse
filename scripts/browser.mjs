@@ -107,7 +107,8 @@ async function launchChrome(profile, onSpawn) {
     '--window-size=1440,900',
     'about:blank',
   ], { stdio: ['ignore', 'ignore', 'pipe'] });
-  proc.stderr.on('data', () => {});
+  let stderr = '';
+  proc.stderr.on('data', part => { stderr = (stderr + part).slice(-2000); });
   onSpawn(proc);
   const file = path.join(profile, 'DevToolsActivePort');
   for (let i = 0; i < 300; i++) {
@@ -115,10 +116,12 @@ async function launchChrome(profile, onSpawn) {
       const [port, wsPath] = readFileSync(file, 'utf8').trim().split('\n');
       if (port && wsPath) return { proc, wsUrl: `ws://127.0.0.1:${port}${wsPath}` };
     }
-    if (proc.exitCode !== null) throw new Error(`chrome exited early (${proc.exitCode})`);
+    if (proc.exitCode !== null) {
+      throw new Error(`chrome exited early (${proc.exitCode})${stderr.trim() ? `: ${stderr.trim()}` : ''}`);
+    }
     await sleep(100);
   }
-  throw new Error('DevToolsActivePort never appeared');
+  throw new Error(`DevToolsActivePort never appeared${stderr.trim() ? `: ${stderr.trim()}` : ''}`);
 }
 
 // ---------- pdf page counter (native parse: raw bytes + inflated streams) ----------
