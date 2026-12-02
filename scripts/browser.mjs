@@ -12,9 +12,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inflateSync } from 'node:zlib';
 import { startServer } from './serve.mjs';
+import { requireChromePath } from './chrome-path.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const DOCS = path.join(ROOT, 'docs');
 
 const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -90,7 +90,8 @@ class CDP {
 // ---------- chrome process ----------
 
 async function launchChrome(profile, onSpawn) {
-  const proc = spawn(CHROME, [
+  const chromePath = requireChromePath();
+  const proc = spawn(chromePath, [
     '--headless=new',
     '--mute-audio',
     '--remote-debugging-port=0',
@@ -156,6 +157,8 @@ async function main() {
     profile = await mkdtemp(path.join(ROOT, '.browser-profile-'));
     const launched = await launchChrome(profile, proc => { chrome = proc; });
     const cdp = await CDP.open(launched.wsUrl);
+    const browserVersion = await cdp.send('Browser.getVersion');
+    console.log(`browser: ${browserVersion.product} revision ${browserVersion.revision}`);
     const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
     const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
 

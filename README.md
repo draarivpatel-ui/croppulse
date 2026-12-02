@@ -16,7 +16,7 @@ node scripts/benchmarks.mjs
 node scripts/verify.mjs path/to/croppulse-audit.json
 ```
 
-Open the loopback URL printed by `npm start`. The browser check needs Chrome. To deploy, serve the application files under `/croppulse/` on an HTTPS static host. The worker is relative to the application, does not cache outside its scope, and can serve the model and exports offline after it installs. The developer server adds a frame-ancestor policy in the response header; replicate it on any supporting static host because a meta policy cannot restrict framing.
+Open the loopback URL printed by `npm start`. The browser check needs Chrome or Chromium. It checks the standard macOS and Linux install paths; set `CHROME_PATH` when the executable is elsewhere. To deploy, serve the application files under `/croppulse/` on an HTTPS static host. The worker is relative to the application, does not cache outside its scope, and can serve the model and exports offline after it installs. The developer server adds a frame-ancestor policy in the response header; replicate it on any supporting static host because a meta policy cannot restrict framing.
 
 ## Study a plan
 
